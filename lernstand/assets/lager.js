@@ -169,7 +169,7 @@
     L.jetztSpeichern();
   };
   L.allesLoeschen = function () {
-    ["blob", "pub", "meta"].forEach(function (n) { try { window.localStorage.removeItem(P + n); } catch (e) { /* egal */ } });
+    ["blob", "pub", "meta", "baer"].forEach(function (n) { try { window.localStorage.removeItem(P + n); } catch (e) { /* egal */ } });
     try { window.sessionStorage.removeItem(P + "sitzung"); } catch (e) { /* egal */ }
     L.keys = null;
     L.daten = null;

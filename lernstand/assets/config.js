@@ -20,5 +20,9 @@ window.LEG_CONFIG = {
   iservTitel: "BFS-HW · Lernstand · Code abgeben",
   /* Dieselbe Aufgabe in der Ansicht der Lehrkraft (Abgaben ansehen).
      Nur für den Knopf „Abgaben in IServ öffnen“ im Fenster „Codes einlesen“. Leer = kein Knopf. */
-  iservLehrkraft: "https://bbs2wob.de/iserv/exercise/manage/exercise/show/11048"
+  iservLehrkraft: "https://bbs2wob.de/iserv/exercise/manage/exercise/show/11048",
+  /* Ausführliche Anleitung für Lehrkräfte (Link zur Lehrkraft-Edumap für das Lernentwicklungsgespräch).
+     Nur für den Knopf „Anleitung für Lehrkräfte öffnen“ auf der Seite „Hilfe“ der Lehrkraft-Seite.
+     Im Gespräch und in der Beamer-Ansicht erscheint er nie. Leer = kein Knopf. */
+  anleitung: "https://nds.edumaps.de/98688/150596/ebg95ob7yzlz/kes6vccm1bw4"
 };

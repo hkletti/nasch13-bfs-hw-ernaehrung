@@ -238,6 +238,7 @@
     if (G.fertig && teile[1] !== "offen") { LK.gehe("blatt/" + p.id); return; }
     document.body.classList.add("gs");
     document.body.classList.toggle("beamer", beamer);
+    var figurBei = 0; // Schritt, bei dem das Bärchen zuletzt stand (0 = es steht noch nicht im Ablauf)
 
     function sichern() { G.ts = Date.now(); p.gespraech = G; L.speichern(); }
     function gehe(nr) {
@@ -253,6 +254,13 @@
         onclick: function () { beamer = !beamer; document.body.classList.toggle("beamer", beamer); male(); } },
         beamer ? "Beamer-Ansicht ist an" : "Beamer-Ansicht");
     }
+    /* Das Bärchen zeigt den aktuellen Schritt. Wen die Bewegung stört, stellt es hier ruhig. */
+    function baerKnopf() {
+      var ruhig = LEG.baerRuhig();
+      return h("button", { type: "button", class: "btn schmal " + (ruhig ? "" : "leise") + " no-print", "aria-pressed": ruhig ? "true" : "false",
+        onclick: function () { LEG.baerRuhig(!ruhig); male(); } },
+        ruhig ? "Bärchen ohne Bewegung ist an" : "Bärchen ohne Bewegung");
+    }
 
     /* ----- Vorbereitung (nur Lehrkraft) ----- */
     function vorbereitung() {
@@ -261,7 +269,9 @@
       app.appendChild(h("div", { class: "gs-kopf no-print" },
         h("a", { href: "#/klasse/" + encodeURIComponent(kl.name), class: "btn schmal leise" }, "← Klasse"),
         h("span", { class: "gs-name" }, p.name), h("span", { class: "muted" }, kl.name)));
+      figurBei = 0;
       var karteV = h("div", { class: "tafel" },
+        LEG.baer(0, { klasse: "figur-ecke no-print" }),
         h("div", { class: "kicker" }, "Vorbereitung"),
         h("h1", null, "Gespräch mit " + p.name),
         h("div", { class: "zeile", style: { margin: ".6rem 0" } },
@@ -286,14 +296,15 @@
         karteV.appendChild(h("p", null, "Beide Einschätzungen sind da. Unten siehst du den Vergleich. Drei Zeilen mit der deutlichsten Abweichung sind als Gesprächsthemen vorgeschlagen. Du kannst sie ändern."));
         karteV.appendChild(h("div", { class: "btns" },
           h("button", { type: "button", class: "btn gross", onclick: function () { gehe(Math.max(1, G.letzter || 1)); } }, G.beginn ? "Gespräch fortsetzen" : "Gespräch starten"),
-          beamerKnopf()));
+          beamerKnopf(), baerKnopf()));
         karteV.appendChild(h("p", { class: "klein muted" }, "Tipp: Schalte die Beamer-Ansicht ein, wenn die Schülerin oder der Schüler mitschaut. Dann sind deine Hinweise und Bemerkungen ausgeblendet."));
+        karteV.appendChild(h("p", { class: "klein muted" }, "Das Bärchen zeigt im Gespräch, bei welchem Schritt ihr seid, und hüpft mit euch weiter. Wenn die Bewegung stört, schalte „Bärchen ohne Bewegung“ ein."));
       }
       if (!(hatS && nLk === LEG.N)) {
         karteV.appendChild(h("p", { class: "klein muted" }, "Das Gespräch geht auch ohne vollständigen Vergleich. Dann fehlt in Schritt 3 die Gegenüberstellung."));
         karteV.appendChild(h("div", { class: "btns" },
           h("button", { type: "button", class: "btn leise", onclick: function () { gehe(Math.max(1, G.letzter || 1)); } }, G.beginn ? "Gespräch fortsetzen" : "Trotzdem starten"),
-          beamerKnopf()));
+          beamerKnopf(), baerKnopf()));
       }
       app.appendChild(karteV);
       if (hatS && p.selbst.t) {
@@ -516,16 +527,23 @@
         h("span", { class: "gs-name" }, p.name), h("span", { class: "muted nur-lk" }, kl.name),
         h("span", { class: "luft" }), uhrText, beamerKnopf()));
 
+      /* Das Bärchen steht auf dem Schild des aktuellen Schritts. Bei einem neuen Schritt hüpft es dorthin. */
+      var kommtVon = figurBei, zieht = kommtVon !== nr && LEG.baerBewegt();
+      var figur = LEG.baer(nr, { unterwegs: zieht });
+      var stationen = [];
       var weg = h("nav", { class: "weg no-print", "aria-label": "Ablauf: Unser Gespräch" });
       LEG.SCHRITTE.forEach(function (s) {
-        weg.appendChild(h("button", { type: "button", class: "station" + (s.nr === nr ? " jetzt" : s.nr < nr ? " vorbei" : ""),
-          "aria-current": s.nr === nr ? "step" : null, onclick: function () { gehe(s.nr); } },
+        var st = h("button", { type: "button", class: "station" + (s.nr === nr ? " jetzt" : s.nr < nr ? " vorbei" : ""),
+          "aria-current": s.nr === nr ? "step" : null, onclick: function () { if (s.nr === nr) LEG.baerFreut(figur); else gehe(s.nr); } },
           h("span", { class: "nr" }, String(s.nr)),
           h("span", { class: "st-titel" }, s.titel),
           h("span", { class: "st-ebene" }, LEG.ebeneText(s.nr)),
-          h("span", { class: "stein", title: "Hier sind wir gerade" }, LEG.icon("stein", 36))));
+          s.nr === nr ? figur : null);
+        stationen.push(st);
+        weg.appendChild(st);
       });
       app.appendChild(weg);
+      figurBei = nr;
 
       var tafel = h("main", { class: "tafel" },
         h("div", { class: "ebene" }, "Schritt " + nr + " von 5 · " + LEG.ebeneText(nr)),
@@ -549,6 +567,16 @@
           } }, "Weiter: " + LEG.SCHRITTE[nr].titel)
         : h("button", { type: "button", class: "btn", onclick: abschliessen }, "Gespräch abschließen");
       app.appendChild(h("div", { class: "leiste no-print" }, h("div", { class: "leiste-innen", style: { maxWidth: "1150px" } }, zurueck, vor)));
+
+      if (zieht) {
+        var ziel = stationen[nr - 1].getBoundingClientRect();
+        if (kommtVon) {
+          var start = stationen[kommtVon - 1].getBoundingClientRect();
+          LEG.baerHuepft(figur, start.left - ziel.left, Math.abs(kommtVon - nr));
+        } else {
+          LEG.baerHuepft(figur, -Math.min(120, ziel.width * 0.6), 1, { neu: true });
+        }
+      }
     }
 
     function male() {
