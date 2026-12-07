@@ -22,11 +22,13 @@ Digitale Fassung des Materials „Lernentwicklungsgespräch BF“ (Kletti und Sc
 - Reines HTML, CSS und JavaScript, kein Build-Schritt, keine fremden Server, keine Schriften von außen.
 - Verschlüsselung: TweetNaCl (X25519, XSalsa20-Poly1305). Der Schlüssel entsteht aus dem Passwort (PBKDF2-HMAC-SHA-512, 300 000 Runden).
 - Inhalte (Aussagen, Beispiele, Karten, Ablauf) stehen in `assets/daten.js` und lassen sich dort ändern.
-- Einstellungen (öffentlicher Schlüssel, Klassen, IServ-Links) stehen in `assets/config.js`.
+- Einstellungen (öffentlicher Schlüssel, Klassen, IServ-Links, Link zur Anleitung für Lehrkräfte) stehen in `assets/config.js`.
 - Der öffentliche Schlüssel der Lehrkraft (Kennung Y4YU-DTJP) ist dort fest eingetragen. Deshalb geht die Schülerseite für alle Klassen auch ohne `#k=…` im Link. Mit `#c=BF26HW-2` am Ende des Links ist die Klasse schon vorgewählt. Ein Schlüssel im Link (`#k=…`) hat Vorrang.
 - Die Lehrkraft-Seite prüft beim Einrichten eines Geräts, ob das Passwort zu diesem Schlüssel gehört, und warnt sonst.
 - Ändert sich das Lehrkraft-Passwort, muss der neue Schlüssel in `assets/config.js` eingetragen werden. Die Zahl hinter `?v=` in den drei HTML-Dateien wird bei jeder Änderung an `assets/` um eins erhöht.
 - Die Codes geben die Schülerinnen und Schüler in IServ ab. Es gibt eine Aufgabe für beide Klassen („BFS-HW · Lernstand · Code abgeben“). Ihre Links stehen in `assets/config.js` (`iserv`, `iservTitel`, `iservLehrkraft`). Am Ende des Bogens führt der Knopf „Zu IServ“ dorthin, im Fenster „Codes einlesen“ der Lehrkraft-Seite der Knopf „Abgaben in IServ öffnen“.
 - Beim Einlesen dürfen mehrere Codes ohne Leerzeichen aneinanderhängen. Text davor oder dahinter stört nicht.
 - Die Erkennung von Namenslisten (eingefügter Text, CSV, JSON) steht in `assets/namen.js`.
+- Im Gespräch zeigt ein Bärchen den aktuellen Schritt (eigene Zeichnung in `assets/figur.js`, Bewegung in `assets/style.css`). Es hüpft zum nächsten Schritt und passt seine Haltung dem Thema des Schritts an. Es steht still, wenn am Gerät „Bewegung reduzieren“ eingestellt ist oder in der Vorbereitung „Bärchen ohne Bewegung“ eingeschaltet wird.
+- Die ausführliche Anleitung für Lehrkräfte steht nicht in diesen Seiten, sondern in einer eigenen Edumap für Lehrkräfte. Steht ihr Link in `assets/config.js` (`anleitung`), zeigt die Seite „Hilfe“ der Lehrkraft-Seite den Knopf „Anleitung für Lehrkräfte öffnen“. Im Gespräch und in der Beamer-Ansicht erscheint er nie.
 - Fremde Bausteine und ihre Lizenzen: `assets/vendor/LIZENZEN.txt`.

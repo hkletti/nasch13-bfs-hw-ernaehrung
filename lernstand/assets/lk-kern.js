@@ -277,6 +277,8 @@
   LK.seiten.hilfe = function () {
     var inhalt = LK.rahmen("hilfe");
     function schritt(titel, text) { return h("li", null, h("span", null, h("b", null, titel + " "), text)); }
+    /* Ausführliche Anleitung (Lehrkraft-Edumap). Der Link steht nur hier, nie im Gespräch oder in der Beamer-Ansicht. */
+    var anleitung = typeof CFG.anleitung === "string" && /^https:\/\/\S+$/.test(CFG.anleitung) ? CFG.anleitung : "";
     inhalt.appendChild(h("div", { class: "card" },
       h("h1", null, "So geht es"),
       h("ol", { class: "schritte-liste" },
@@ -284,8 +286,11 @@
         schritt("Schüler-Link teilen.", "Zeige den QR-Code am Beamer oder gib den Link weiter. Die Schülerinnen und Schüler füllen „Mein Lernstand“ am Handy aus."),
         schritt("Codes einlesen.", "Am Ende erhält jede Person einen verschlüsselten Code. Füge die Codes aus IServ ein oder scanne im Gespräch den QR-Code vom Handy."),
         schritt("Einschätzen.", "Tippe bei jeder Person auf „Einschätzen“ und wähle für die 24 Aussagen deine Stufe. Mehrere Lehrkräfte einigen sich auf einen Wert."),
-        schritt("Gespräch führen.", "„Gespräch“ zeigt den Ablauf in fünf Schritten mit Karten, Vergleich und Lernzielen. Die Beamer-Ansicht blendet deine Hinweise aus."),
-        schritt("Sichern.", "Speichere am Ende eine Sicherung. Für die Rückschau öffnest du die Person wieder."))));
+        schritt("Gespräch führen.", "„Gespräch“ zeigt den Ablauf in fünf Schritten mit Karten, Vergleich und Lernzielen. Ein Bärchen zeigt, bei welchem Schritt ihr seid. Die Beamer-Ansicht blendet deine Hinweise aus."),
+        schritt("Sichern.", "Speichere am Ende eine Sicherung. Für die Rückschau öffnest du die Person wieder.")),
+      anleitung ? h("p", { class: "anleitung-zeile" },
+        h("span", null, "Mehr dazu steht in der Anleitung für Lehrkräfte: jeder Schritt zum Nachlesen und die Idee hinter dem Gespräch."),
+        h("a", { class: "btn leise", href: anleitung, target: "_blank", rel: "noopener noreferrer" }, "Anleitung für Lehrkräfte öffnen")) : null));
     inhalt.appendChild(h("div", { class: "card" },
       h("h2", null, "Datenschutz in Kürze"),
       h("ul", { class: "schlicht" },
