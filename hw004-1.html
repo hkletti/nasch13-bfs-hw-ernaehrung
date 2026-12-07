@@ -29,14 +29,15 @@
 <div class="card">
   <h2><span class="n">1</span> Schätzen mit Punkten</h2>
   <p>Beim <b>Scrum Poker</b> gibt es nur diese Zahlen: <b>1 · 3 · 5 · 8 · 13 · 21 · 100</b>. Kleine Zahl = wenig Arbeit. 100 heißt: zu groß, teilen!</p>
+  <div class="how no-print"><b>So geht's:</b><span>✏️ Schreiben</span><span>👆 Auswählen</span><span class="fbk"><i class="y">✓</i> oder <i class="x">✗</i> kommt nach dem Schreiben</span></div>
   <p><span class="verb">Schätze</span> deine 5 Waffel-Aufgaben aus Scrum-Start 2.</p>
   <div class="tw"><table class="t">
     <tr><th>Aufgabe</th><th>Punkte</th></tr>
-    <tr><td><input type="text" data-k="t1" placeholder="Aufgabe 1"></td><td><select data-k="p1" class="pp"><option></option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
-    <tr><td><input type="text" data-k="t2" placeholder="Aufgabe 2"></td><td><select data-k="p2" class="pp"><option></option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
-    <tr><td><input type="text" data-k="t3" placeholder="Aufgabe 3"></td><td><select data-k="p3" class="pp"><option></option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
-    <tr><td><input type="text" data-k="t4" placeholder="Aufgabe 4"></td><td><select data-k="p4" class="pp"><option></option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
-    <tr><td><input type="text" data-k="t5" placeholder="Aufgabe 5"></td><td><select data-k="p5" class="pp"><option></option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
+    <tr><td><input type="text" data-k="t1" placeholder="Aufgabe 1"></td><td><select data-k="p1" class="pp"><option value="">wählen …</option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
+    <tr><td><input type="text" data-k="t2" placeholder="Aufgabe 2"></td><td><select data-k="p2" class="pp"><option value="">wählen …</option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
+    <tr><td><input type="text" data-k="t3" placeholder="Aufgabe 3"></td><td><select data-k="p3" class="pp"><option value="">wählen …</option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
+    <tr><td><input type="text" data-k="t4" placeholder="Aufgabe 4"></td><td><select data-k="p4" class="pp"><option value="">wählen …</option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
+    <tr><td><input type="text" data-k="t5" placeholder="Aufgabe 5"></td><td><select data-k="p5" class="pp"><option value="">wählen …</option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
     <tr><th>Summe</th><th><span id="psum">0</span> Punkte</th></tr>
   </table></div>
   <label class="f">Welche Aufgabe hast du am höchsten geschätzt? Warum?</label>
@@ -46,6 +47,7 @@
 <div class="card">
   <h2><span class="n">2</span> Einen Burndown-Chart lesen</h2>
   <p>So sieht der Chart von Team „Waffelwerk“ aus. Die <b>gestrichelte Linie</b> ist der Plan (Ideallinie). Die <b>blaue Linie</b> zeigt, wie viele Punkte am Ende jedes Tages noch übrig waren.</p>
+  <div class="how no-print"><b>So geht's:</b><span>✏️ Schreiben</span><span class="fbk"><i class="y">✓</i> oder <i class="x">✗</i> kommt nach dem Schreiben</span></div>
   <svg class="chart" viewBox="0 0 350 200" role="img" aria-label="Beispiel-Burndown">
     <g stroke="#e3e6ec">
       <line x1="40" y1="20" x2="330" y2="20"/><line x1="40" y1="60" x2="330" y2="60"/><line x1="40" y1="100" x2="330" y2="100"/><line x1="40" y1="140" x2="330" y2="140"/><line x1="40" y1="180" x2="330" y2="180"/>
@@ -58,12 +60,13 @@
   </svg>
   <label class="f">Wie viele Punkte hatte das Team am Anfang?</label><input type="text" inputmode="numeric" data-k="r1">
   <label class="f">An welchem Tag hat das Team nichts geschafft? Woran siehst du das?</label><input type="text" data-k="r2">
-  <label class="f">Ist das Team am Freitag fertig? Begründe mit dem Chart.</label><textarea data-k="r3" data-terms="Linie|Ideallinie|Punkt|null|übrig|Freitag|nicht fertig|fertig" data-need="1" data-min="6" data-tip="Lies noch einmal nach: Merkblatt M1 „So arbeiten wir mit Scrum“ (Scrum Poker, Arbeitsfortschritt)."></textarea>
+  <label class="f">Ist das Team am Freitag fertig? Begründe mit dem Chart.</label><textarea data-k="r3" data-terms="Linie|Ideallinie|Punkt|null|übrig|Freitag|nicht fertig|fertig" data-need="1" data-min="6" data-tip="Lies noch einmal nach: Merkblatt M1 „So arbeiten wir mit Scrum“ (Scrum Poker, Arbeitsfortschritt)." data-minph placeholder="mindestens 6 Wörter"></textarea>
 </div>
 
 <div class="card proof">
   <h2><span class="n">3</span> Mein eigener Burndown-Chart</h2>
   <p><span class="verb">Trage</span> oben die Summe deiner Punkte ein. <span class="verb">Trage</span> jeden Tag ein, wie viele Punkte <b>noch übrig</b> sind. Der Chart zeichnet sich selbst.</p>
+  <div class="how no-print"><b>So geht's:</b><span>🔢 Zahl eintragen</span><span>✏️ Schreiben</span></div>
   <div class="bd-grid" data-burndown>
     <div><label>Start</label><input type="number" inputmode="numeric" data-k="bd0" data-bd="0"></div>
     <div><label>Tag 1</label><input type="number" inputmode="numeric" data-k="bd1" data-bd="1"></div>
