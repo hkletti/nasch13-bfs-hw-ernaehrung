@@ -1,5 +1,6 @@
 /* Lernentwicklungsgespräch BF · das Bärchen
-   Eigene, einfache Zeichnung. Es steht im Gespräch auf dem Schild des aktuellen Schritts,
+   Eigene, einfache Zeichnung. Auf der Schürze trägt es das Logo der Nachhaltigen Schülerfirma 13.
+   Es steht im Gespräch auf dem Schild des aktuellen Schritts,
    passt sich dem Thema des Schritts an und hüpft zum nächsten Schritt.
    Haltungen: 0 wartet · 1 winkt (Ankommen) · 2 zeigt die Sonne = Ich (Selbsteinschätzung)
               3 wiegt Sonne und Herz (Vergleich) · 4 hält das Ziel und geht los (Lernziele) · 5 jubelt (Abschluss)
@@ -10,6 +11,10 @@
   "use strict";
   var LEG = window.LEG, h = LEG.h;
   var FELL = "#f28c79", HELL = "#ffe3d8", RAND = "#6e2f27", STOFF = "#3d3d40", STOFF_RAND = "#1f2023";
+  /* Logo der Nachhaltigen Schülerfirma 13 auf der Schürze. Dieselbe Datei wie im Kopf der Seiten. */
+  var LOGO = "assets/logo-nasch13.png";
+  var vorab = new window.Image(); // einmal laden, damit das Logo bei jedem neuen Zeichnen sofort da ist
+  vorab.src = LOGO;
 
   /* Was das Bärchen in der Pfote hält. Mittelpunkt ist immer 0,0. */
   function ding(x, art) {
@@ -76,8 +81,8 @@
         '<ellipse cx="80" cy="117" rx="27" ry="27" fill="' + FELL + '" stroke="' + RAND + '" stroke-width="3"/>' +
         '<path d="M70.5 100.5L61.5 92.5M89.5 100.5L98.5 92.5" fill="none" stroke="' + STOFF_RAND + '" stroke-width="4.4" stroke-linecap="round"/>' +
         '<path d="M70.5 100H89.5L101 127Q101.5 139 80 140.5Q58.5 139 59 127Z" fill="' + STOFF + '" stroke="' + STOFF_RAND + '" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<rect x="71" y="117.5" width="18" height="12.5" rx="3.6" fill="#fff6e9" stroke="' + STOFF_RAND + '" stroke-width="1.5"/>' +
-        '<path d="M75.6 127.6c-.3-4.6 2.9-7.6 8.6-7.7.3 4.6-2.9 7.6-8.6 7.7z" fill="#2f9e56"/>' +
+        '<circle cx="80" cy="121.5" r="16.6" fill="#fff"/>' +
+        '<image class="b-logo" href="' + LOGO + '" xlink:href="' + LOGO + '" x="64" y="105.5" width="32" height="32" preserveAspectRatio="xMidYMid meet"/>' +
       "</g>" +
       '<g class="b-kopf">' +
         ohr(49) + ohr(111) +

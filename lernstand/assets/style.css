@@ -252,9 +252,9 @@ body.beamer .weg{--figur:108px}
 .baer.s1 .b-arm.b-r .b-geste{animation:b-winken 4.8s ease-in-out infinite}
 @keyframes b-winken{0%,6%,46%,100%{transform:rotate(0)}12%,28%{transform:rotate(-15deg)}20%,36%{transform:rotate(13deg)}}
 
-/* 2 Meine Selbsteinschätzung: zeigt die Sonne (= Ich), eine Pfote auf dem Bauch */
+/* 2 Meine Selbsteinschätzung: zeigt die Sonne (= Ich). Die andere Pfote bleibt an der Seite, damit das Logo frei ist. */
 .baer.s2 .b-arm.b-r{transform:rotate(-110deg)}
-.baer.s2 .b-arm.b-l{transform:rotate(-34deg)}
+.baer.s2 .b-arm.b-l{transform:rotate(7deg)}
 .baer.s2 .b-arm.b-r .b-geste{animation:b-heben 3.4s ease-in-out infinite}
 .baer.s2 .b-augen{animation:b-hochschauen 6s ease-in-out infinite}
 .baer.s2 .b-strahlen{animation:b-drehen 16s linear infinite}
