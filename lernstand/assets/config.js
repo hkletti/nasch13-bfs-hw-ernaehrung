@@ -24,5 +24,5 @@ window.LEG_CONFIG = {
   /* Ausführliche Anleitung für Lehrkräfte (Link zur Lehrkraft-Edumap für das Lernentwicklungsgespräch).
      Nur für den Knopf „Anleitung für Lehrkräfte öffnen“ auf der Seite „Hilfe“ der Lehrkraft-Seite.
      Im Gespräch und in der Beamer-Ansicht erscheint er nie. Leer = kein Knopf. */
-  anleitung: ""
+  anleitung: "https://nds.edumaps.de/98688/150596/ebg95ob7yzlz/kes6vccm1bw4"
 };

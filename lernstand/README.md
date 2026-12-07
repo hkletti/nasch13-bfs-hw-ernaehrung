@@ -30,5 +30,5 @@ Digitale Fassung des Materials „Lernentwicklungsgespräch BF“ (Kletti und Sc
 - Beim Einlesen dürfen mehrere Codes ohne Leerzeichen aneinanderhängen. Text davor oder dahinter stört nicht.
 - Die Erkennung von Namenslisten (eingefügter Text, CSV, JSON) steht in `assets/namen.js`.
 - Im Gespräch zeigt ein Bärchen den aktuellen Schritt (eigene Zeichnung in `assets/figur.js`, Bewegung in `assets/style.css`). Es hüpft zum nächsten Schritt und passt seine Haltung dem Thema des Schritts an. Es steht still, wenn am Gerät „Bewegung reduzieren“ eingestellt ist oder in der Vorbereitung „Bärchen ohne Bewegung“ eingeschaltet wird.
-- Die ausführliche Anleitung für Lehrkräfte steht nicht in diesen Seiten, sondern in einer eigenen Edumap für Lehrkräfte. Steht ihr Link in `assets/config.js` (`anleitung`), zeigt die Seite „Hilfe“ der Lehrkraft-Seite den Knopf „Anleitung für Lehrkräfte öffnen“. Im Gespräch und in der Beamer-Ansicht erscheint er nie.
+- Die ausführliche Anleitung für Lehrkräfte steht nicht in diesen Seiten, sondern in einer eigenen Edumap für Lehrkräfte. Ihr Link steht in `assets/config.js` (`anleitung`). Die Seite „Hilfe“ der Lehrkraft-Seite zeigt dazu den Knopf „Anleitung für Lehrkräfte öffnen“. Im Gespräch und in der Beamer-Ansicht erscheint er nie. Ohne Link gibt es keinen Knopf.
 - Fremde Bausteine und ihre Lizenzen: `assets/vendor/LIZENZEN.txt`.
