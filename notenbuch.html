@@ -245,7 +245,7 @@ function rows(fach) {
     p.t[r.T.prefix] = r; // letzter Versuch zählt
   });
   if (fach) Object.entries(S.people).forEach(([k, p]) => {
-    if (p.roster && (fach.klassen.indexOf(p.kl) >= 0 || (p.f || []).indexOf(fach.repo) >= 0) && !P[k]) P[k] = { key: k, name: p.name, kl: p.kl, t: {} };
+    if (p.roster && (p.f ? p.f.indexOf(fach.repo) >= 0 : fach.klassen.indexOf(p.kl) >= 0) && !P[k]) P[k] = { key: k, name: p.name, kl: p.kl, t: {} };
   });
   Object.values(P).forEach((p) => {
     const ps = Object.values(p.t).map((r) => (r.final === 'x' ? 0 : r.pct));
