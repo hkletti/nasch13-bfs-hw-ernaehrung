@@ -138,7 +138,7 @@
               onclick: function () { sortierung = "bogen"; male(); } }, "Wie auf dem Bogen"),
             h("button", { type: "button", class: "vgl-knopf" + (sortierung === "bedarf" ? " an" : ""), "aria-pressed": sortierung === "bedarf" ? "true" : "false",
               onclick: function () { sortierung = "bedarf"; male(); } }, "Größter Übungsbedarf zuerst"))),
-        h("p", { class: "klein muted" }, "So haben sich die Schülerinnen und Schüler selbst eingeschätzt. Die Zahlen unter dem Balken sind die Personen je Stufe."),
+        h("p", { class: "klein muted" }, "So haben sich die Lernenden selbst eingeschätzt. Die Zahlen unter dem Balken sind die Personen je Stufe."),
         h("div", { class: "legende-zeile" }, LEG.STUFEN.map(function (st) {
           return h("span", null, h("span", { class: "farbfeld v" + st.w }), st.w + " " + st.kurz);
         })),

@@ -48,10 +48,10 @@
   LK.schluesselFahne = function () {
     if (!LK.andererSchluessel()) return null;
     return h("div", { class: "card warn no-print", role: "alert" },
-      h("h2", null, "Dein Schlüssel passt nicht zur Schülerseite"),
-      h("p", null, "Die Schülerseite gehört zur Kennung ", h("b", { class: "kennung" }, K.kennungSchoen(LK.sollPk())),
+      h("h2", null, "Dein Schlüssel passt nicht zur Lernenden-Seite"),
+      h("p", null, "Die Lernenden-Seite gehört zur Kennung ", h("b", { class: "kennung" }, K.kennungSchoen(LK.sollPk())),
         ". Du bist mit der Kennung ", h("b", { class: "kennung" }, LK.kennung()), " angemeldet."),
-      h("p", null, "Bögen, die über die Edumap ausgefüllt wurden, kannst du so nicht öffnen. Mit deinem eigenen Schüler-Link oder QR-Code von dieser Seite klappt es."),
+      h("p", null, "Bögen, die über die Edumap ausgefüllt wurden, kannst du so nicht öffnen. Mit deinem eigenen Link für Lernende oder QR-Code von dieser Seite klappt es."),
       h("p", { class: "klein" }, "Hast du auf diesem Gerät ein anderes Passwort gewählt als auf deinem ersten Gerät? Dann richte dieses Gerät neu ein: unter „Sicherung“ alles auf diesem Gerät löschen und danach dasselbe Passwort wie auf dem ersten Gerät eingeben. Einträge von diesem Gerät gehen dabei verloren."));
   };
 
@@ -128,7 +128,7 @@
           if (neu) {
             LEG.dialog({ titel: "Eingerichtet",
               inhalt: [h("p", null, "Die Kennung deines Schlüssels ist ", h("b", { class: "kennung" }, LK.kennung()), "."),
-                soll && !LK.andererSchluessel() ? h("p", { class: "passt" }, LEG.icon("haken", 18), " Sie passt zur Schülerseite.") : null,
+                soll && !LK.andererSchluessel() ? h("p", { class: "passt" }, LEG.icon("haken", 18), " Sie passt zur Lernenden-Seite.") : null,
                 "Richtest du später ein zweites Gerät ein, gib dort dasselbe Passwort ein. Dann steht dort dieselbe Kennung.",
                 "Merke dir das Passwort gut. Ohne Passwort kann niemand die Bögen öffnen."],
               knoepfe: [{ text: "Weiter", wert: true, art: "haupt" }] }).then(function () { LK.zeige(); });
@@ -140,7 +140,7 @@
         return K.ableiten(p).then(function (keys) {
           if (K.pkText(keys.pk) === K.pkText(soll)) return oeffnen();
           return LEG.dialog({ titel: "Anderes Passwort?",
-            inhalt: [h("p", null, "Die Schülerseite gehört zur Kennung ", h("b", { class: "kennung" }, K.kennungSchoen(soll)),
+            inhalt: [h("p", null, "Die Lernenden-Seite gehört zur Kennung ", h("b", { class: "kennung" }, K.kennungSchoen(soll)),
                 ". Dieses Passwort ergibt die Kennung ", h("b", { class: "kennung" }, K.kennungSchoen(keys.pk)), "."),
               "Mit diesem Passwort kannst du die Bögen aus der Edumap nicht öffnen.",
               "Hast du schon auf einem anderen Gerät ein Passwort festgelegt? Dann gib hier genau dasselbe ein. Achte auf Groß- und Kleinschreibung und auf Leerzeichen."],
@@ -158,7 +158,7 @@
     });
     if (neu) {
       form.appendChild(h("h1", null, "Lehrkraft-Passwort festlegen"));
-      form.appendChild(h("p", null, "Aus deinem Passwort entsteht der Schlüssel für alle Bögen. Nur mit diesem Passwort lassen sich die Codes der Schülerinnen und Schüler öffnen."));
+      form.appendChild(h("p", null, "Aus deinem Passwort entsteht der Schlüssel für alle Bögen. Nur mit diesem Passwort lassen sich die Codes der Lernenden öffnen."));
       form.appendChild(h("ul", { class: "schlicht" },
         h("li", null, "Mindestens 12 Zeichen. Am besten ein Satz oder vier Wörter."),
         h("li", null, "Nimm nicht dein IServ-Passwort."),
@@ -264,9 +264,9 @@
       h("h2", null, "Schlüssel"),
       h("p", null, "Kennung deines Schlüssels: ", h("span", { class: "kennung" }, LK.kennung())),
       LK.sollPk() ? (LK.andererSchluessel()
-        ? h("p", { class: "meldung" }, "Die Schülerseite gehört zu einer anderen Kennung: " + K.kennungSchoen(LK.sollPk()) + ".")
-        : h("p", { class: "passt" }, LEG.icon("haken", 18), " Sie passt zur Schülerseite.")) : null,
-      h("p", { class: "klein muted" }, "Die Kennung ist nicht geheim. Sie zeigt nur, ob zwei Geräte dasselbe Passwort nutzen. Das Passwort lässt sich nicht ändern, weil die Codes der Schülerinnen und Schüler zu diesem Schlüssel gehören."),
+        ? h("p", { class: "meldung" }, "Die Lernenden-Seite gehört zu einer anderen Kennung: " + K.kennungSchoen(LK.sollPk()) + ".")
+        : h("p", { class: "passt" }, LEG.icon("haken", 18), " Sie passt zur Lernenden-Seite.")) : null,
+      h("p", { class: "klein muted" }, "Die Kennung ist nicht geheim. Sie zeigt nur, ob zwei Geräte dasselbe Passwort nutzen. Das Passwort lässt sich nicht ändern, weil die Codes der Lernenden zu diesem Schlüssel gehören."),
       h("div", { class: "btns" }, h("button", { type: "button", class: "btn gefahr", onclick: function () {
         LEG.frage("Alles auf diesem Gerät löschen?", "Alle Klassen, Bögen und Gespräche auf diesem Gerät werden gelöscht. Hast du eine Sicherung?", "Ja, alles löschen", "Abbrechen")
           .then(function (ja) { if (ja) { L.allesLoeschen(); LK.zeige(); } });
@@ -283,7 +283,7 @@
       h("h1", null, "So geht es"),
       h("ol", { class: "schritte-liste" },
         schritt("Klasse anlegen.", "Lege unter „Klasse“ deine Klasse an und trage die Namen ein."),
-        schritt("Schüler-Link teilen.", "Zeige den QR-Code am Beamer oder gib den Link weiter. Die Schülerinnen und Schüler füllen „Mein Lernstand“ am Handy aus."),
+        schritt("Link für Lernende teilen.", "Zeige den QR-Code am Beamer oder gib den Link weiter. Die Lernenden füllen „Mein Lernstand“ am Handy aus."),
         schritt("Codes einlesen.", "Am Ende erhält jede Person einen verschlüsselten Code. Füge die Codes aus IServ ein oder scanne im Gespräch den QR-Code vom Handy."),
         schritt("Einschätzen.", "Tippe bei jeder Person auf „Einschätzen“ und wähle für die 24 Aussagen deine Stufe. Mehrere Lehrkräfte einigen sich auf einen Wert."),
         schritt("Gespräch führen.", "„Gespräch“ zeigt den Ablauf in fünf Schritten mit Karten, Vergleich und Lernzielen. Ein Bärchen zeigt, bei welchem Schritt ihr seid. Die Beamer-Ansicht blendet deine Hinweise aus."),
@@ -295,7 +295,7 @@
       h("h2", null, "Datenschutz in Kürze"),
       h("ul", { class: "schlicht" },
         h("li", null, "Die Seiten speichern nichts auf einem Server. Sie können technisch keine Daten ins Internet senden."),
-        h("li", null, "Die Codes der Schülerinnen und Schüler sind verschlüsselt. Öffnen kann sie nur dein Passwort."),
+        h("li", null, "Die Codes der Lernenden sind verschlüsselt. Öffnen kann sie nur dein Passwort."),
         h("li", null, "Deine Einschätzungen und die Gespräche liegen verschlüsselt im Browser dieses Geräts."),
         h("li", null, "Nach 30 Minuten ohne Eingabe sperrt sich die Seite von selbst."),
         h("li", null, "Vorgelesen werden nur die festen Texte der Seite, mit der Stimme des Geräts."))));

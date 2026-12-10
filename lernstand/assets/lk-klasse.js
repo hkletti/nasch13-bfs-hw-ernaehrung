@@ -23,9 +23,9 @@
 
   function linkDialog(kl) {
     var link = LK.schuelerLink(kl.name);
-    LEG.dialog({ titel: "Schüler-Link für " + kl.name, breit: true,
+    LEG.dialog({ titel: "Link für Lernende · " + kl.name, breit: true,
       inhalt: [
-        "Die Schülerinnen und Schüler scannen diesen QR-Code oder öffnen den Link. Der Link enthält nur das offene Schloss, keine Daten.",
+        "Die Lernenden scannen diesen QR-Code oder öffnen den Link. Der Link enthält nur das offene Schloss, keine Daten.",
         h("div", { class: "qrbox" }, LEG.qr(link, "L")),
         h("div", { class: "codefeld" }, link),
         h("div", { class: "btns" }, h("button", { type: "button", class: "btn", onclick: function () {
@@ -227,7 +227,7 @@
   };
   LK.codeScannen = function (danach) {
     LEG.scannen({ titel: "QR-Code vom Bogen scannen",
-      text: "Die Schülerin oder der Schüler zeigt den QR-Code auf dem Handy. Halte ihn ruhig vor die Kamera.",
+      text: "Die lernende Person zeigt den QR-Code auf dem Handy. Halte ihn ruhig vor die Kamera.",
       pruefe: function (t) { return K.codesFinden(t).length > 0; } })
       .then(function (text) { if (text) LK.codesUebernehmen(K.codesFinden(text, L.keys), danach); });
   };
@@ -294,7 +294,7 @@
       });
       inhalt.appendChild(h("div", { class: "card creme" },
         h("h1", null, "Willkommen"),
-        h("p", null, "Lege zuerst eine Klasse an. Danach trägst du die Namen ein und teilst den Schüler-Link."),
+        h("p", null, "Lege zuerst eine Klasse an. Danach trägst du die Namen ein und teilst den Link für Lernende."),
         h("div", { class: "btns" }, vorschlaege,
           h("button", { type: "button", class: "btn leise", onclick: function () { klasseAnlegen(); } }, "Andere Klasse"))));
       return;
@@ -315,7 +315,7 @@
       h("div", { class: "zeile auseinander" }, h("h1", null, kl.name),
         h("span", { class: "muted" }, kl.sus.length + (kl.sus.length === 1 ? " Person" : " Personen"))),
       h("div", { class: "btns" },
-        h("button", { type: "button", class: "btn", onclick: function () { linkDialog(kl); } }, "Schüler-Link und QR-Code"),
+        h("button", { type: "button", class: "btn", onclick: function () { linkDialog(kl); } }, "Link für Lernende und QR-Code"),
         h("button", { type: "button", class: "btn ghost", onclick: codesDialog }, "Codes einlesen"),
         h("button", { type: "button", class: "btn ghost", onclick: function () { LK.codeScannen(); } }, LEG.icon("kamera", 18), "QR-Code scannen"),
         h("button", { type: "button", class: "btn leise", onclick: function () { namenDialog(kl); } }, "Namen hinzufügen"))));
