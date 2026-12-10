@@ -185,7 +185,7 @@
     var block = h("div", null);
     if (!v.da) {
       block.appendChild(h("div", { class: "card warn" }, h("p", null, "Für den Vergleich fehlt noch etwas: " +
-        (L.statusSelbst(p) ? "" : "der Bogen der Schülerin oder des Schülers. ") +
+        (L.statusSelbst(p) ? "" : "der Bogen der lernenden Person. ") +
         (L.statusLk(p) === LEG.N ? "" : "deine Einschätzung (" + L.statusLk(p) + " von " + LEG.N + ")."))));
       if (!v.zeilen.length) return block;
     }
@@ -297,7 +297,7 @@
         karteV.appendChild(h("div", { class: "btns" },
           h("button", { type: "button", class: "btn gross", onclick: function () { gehe(Math.max(1, G.letzter || 1)); } }, G.beginn ? "Gespräch fortsetzen" : "Gespräch starten"),
           beamerKnopf(), baerKnopf()));
-        karteV.appendChild(h("p", { class: "klein muted" }, "Tipp: Schalte die Beamer-Ansicht ein, wenn die Schülerin oder der Schüler mitschaut. Dann sind deine Hinweise und Bemerkungen ausgeblendet."));
+        karteV.appendChild(h("p", { class: "klein muted" }, "Tipp: Schalte die Beamer-Ansicht ein, wenn die lernende Person mitschaut. Dann sind deine Hinweise und Bemerkungen ausgeblendet."));
         karteV.appendChild(h("p", { class: "klein muted" }, "Das Bärchen zeigt im Gespräch, bei welchem Schritt ihr seid, und hüpft mit euch weiter. Wenn die Bewegung stört, schalte „Bärchen ohne Bewegung“ ein."));
       }
       if (!(hatS && nLk === LEG.N)) {
@@ -470,7 +470,7 @@
       form.appendChild(h("div", { class: "card" },
         h("h3", { style: { marginTop: 0 } }, "Unterschriften"),
         h("div", { class: "zwei" },
-          unterschrift("Schüler:in", G.uS, sichern),
+          unterschrift("Lernende Person", G.uS, sichern),
           unterschrift("Lehrkraft", G.uL, sichern))));
       return form;
     }
@@ -488,7 +488,7 @@
     }
     function abschliessen() {
       var fehlt = [];
-      if (!G.uS.length) fehlt.push("die Unterschrift der Schülerin oder des Schülers");
+      if (!G.uS.length) fehlt.push("die Unterschrift der lernenden Person");
       if (!G.uL.length) fehlt.push("die Unterschrift der Lehrkraft");
       if (LEG.woerter(G.mitnehmen) < 2) fehlt.push("der Satz „Das nehme ich mit“");
       var weiter = fehlt.length

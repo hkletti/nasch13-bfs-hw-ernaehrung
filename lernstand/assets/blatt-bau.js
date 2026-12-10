@@ -74,7 +74,7 @@
       h("h3", null, "Das nehme ich aus dem Gespräch mit"),
       h("div", { class: "feld" }, d.mitnehmen || ""),
       h("p", null, h("b", null, "Rückschau am: "), LEG.datumDE(d.rueckschau) || "____________"),
-      (d.uS || d.uL) ? h("div", { class: "u-zeile" }, uFeld(d.uS, "Schüler:in"), uFeld(d.uL, "Lehrkraft")) : null);
+      (d.uS || d.uL) ? h("div", { class: "u-zeile" }, uFeld(d.uS, "Lernende Person"), uFeld(d.uL, "Lehrkraft")) : null);
   };
 
   /* Daten für das Blatt aus einer Person der Lehrkraft-Ablage */
