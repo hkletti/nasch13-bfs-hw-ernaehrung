@@ -17,7 +17,7 @@ window.LEG_CONFIG = {
     "BF26HW-2": "https://bbs2wob.de/iserv/exercise/show/11048"
   },
   /* Titel dieser Aufgabe in IServ. Er steht im Text am Ende des Bogens. */
-  iservTitel: "BFS-HW · Lernstand · Code abgeben",
+  iservTitel: "BF26HW · Lernstand · Code abgeben",
   /* Dieselbe Aufgabe in der Ansicht der Lehrkraft (Abgaben ansehen).
      Nur für den Knopf „Abgaben in IServ öffnen“ im Fenster „Codes einlesen“. Leer = kein Knopf. */
   iservLehrkraft: "https://bbs2wob.de/iserv/exercise/manage/exercise/show/11048",
