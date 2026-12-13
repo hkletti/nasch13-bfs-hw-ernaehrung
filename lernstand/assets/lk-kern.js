@@ -286,7 +286,7 @@
         schritt("Link für Lernende teilen.", "Zeige den QR-Code am Beamer oder gib den Link weiter. Die Lernenden füllen „Mein Lernstand“ am Handy aus."),
         schritt("Codes einlesen.", "Am Ende erhält jede Person einen verschlüsselten Code. Füge die Codes aus IServ ein oder scanne im Gespräch den QR-Code vom Handy."),
         schritt("Einschätzen.", "Tippe bei jeder Person auf „Einschätzen“ und wähle für die 24 Aussagen deine Stufe. Mehrere Lehrkräfte einigen sich auf einen Wert."),
-        schritt("Gespräch führen.", "„Gespräch“ zeigt den Ablauf in fünf Schritten mit Karten, Vergleich und Lernzielen. Ein Bärchen zeigt, bei welchem Schritt ihr seid. Die Beamer-Ansicht blendet deine Hinweise aus."),
+        schritt("Gespräch führen.", "„Gespräch“ zeigt den Ablauf in fünf Schritten mit Karten, Vergleich und Lernzielen. Ein Bärchen zeigt, bei welchem Schritt ihr seid. Die Beamer-Ansicht blendet deine Hinweise aus. Für Teams oder einen zweiten Bildschirm: „Vergleich-Fenster öffnen“ zeigt in einem eigenen Fenster nur, was die lernende Person sehen darf."),
         schritt("Sichern.", "Speichere am Ende eine Sicherung. Für die Rückschau öffnest du die Person wieder.")),
       anleitung ? h("p", { class: "anleitung-zeile" },
         h("span", null, "Mehr dazu steht in der Anleitung für Lehrkräfte: jeder Schritt zum Nachlesen und die Idee hinter dem Gespräch."),
