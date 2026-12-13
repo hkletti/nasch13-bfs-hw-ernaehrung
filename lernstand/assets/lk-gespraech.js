@@ -184,7 +184,7 @@
     var S = p.selbst;
     var block = h("div", null);
     if (!v.da) {
-      block.appendChild(h("div", { class: "card warn" }, h("p", null, "Für den Vergleich fehlt noch etwas: " +
+      block.appendChild(h("div", { class: "card warn nur-lk" }, h("p", null, "Für den Vergleich fehlt noch etwas: " +
         (L.statusSelbst(p) ? "" : "der Bogen der lernenden Person. ") +
         (L.statusLk(p) === LEG.N ? "" : "deine Einschätzung (" + L.statusLk(p) + " von " + LEG.N + ")."))));
       if (!v.zeilen.length) return block;
@@ -220,7 +220,7 @@
           h("span", { class: "anz" }, g.liste.length + " von " + LEG.N)));
       block.appendChild(kopf);
       if (!zeigen.length) {
-        block.appendChild(h("p", { class: "klein muted" }, g.liste.length ? "In der Auswahl ist davon keine Aussage. „Alle 24“ zeigt sie." : "Keine Aussage."));
+        block.appendChild(h("p", { class: "klein muted" }, g.liste.length ? ["In der Auswahl ist davon keine Aussage.", h("span", { class: "spiegel-weg" }, " „Alle 24“ zeigt sie.")] : "Keine Aussage."));
         return;
       }
       block.appendChild(stufenKopf());
@@ -254,6 +254,8 @@
         onclick: function () { beamer = !beamer; document.body.classList.toggle("beamer", beamer); male(); } },
         beamer ? "Beamer-Ansicht ist an" : "Beamer-Ansicht");
     }
+    /* Zweites Fenster nur mit dem, was die lernende Person sehen darf (assets/spiegel.js) */
+    function spiegelKnopf() { return LEG.spiegel ? LEG.spiegel.knopf() : null; }
     /* Das Bärchen zeigt den aktuellen Schritt. Wen die Bewegung stört, stellt es hier ruhig. */
     function baerKnopf() {
       var ruhig = LEG.baerRuhig();
@@ -296,15 +298,16 @@
         karteV.appendChild(h("p", null, "Beide Einschätzungen sind da. Unten siehst du den Vergleich. Drei Zeilen mit der deutlichsten Abweichung sind als Gesprächsthemen vorgeschlagen. Du kannst sie ändern."));
         karteV.appendChild(h("div", { class: "btns" },
           h("button", { type: "button", class: "btn gross", onclick: function () { gehe(Math.max(1, G.letzter || 1)); } }, G.beginn ? "Gespräch fortsetzen" : "Gespräch starten"),
-          beamerKnopf(), baerKnopf()));
-        karteV.appendChild(h("p", { class: "klein muted" }, "Tipp: Schalte die Beamer-Ansicht ein, wenn die lernende Person mitschaut. Dann sind deine Hinweise und Bemerkungen ausgeblendet."));
+          beamerKnopf(), spiegelKnopf(), baerKnopf()));
+        karteV.appendChild(h("p", { class: "klein muted" }, "Tipp: Schalte die Beamer-Ansicht ein, wenn die lernende Person auf deinen Bildschirm schaut. Dann sind deine Hinweise und Bemerkungen ausgeblendet."));
+        karteV.appendChild(h("p", { class: "klein muted" }, "Moderationsansicht: „Vergleich-Fenster öffnen“ öffnet ein zweites Fenster nur mit dem, was die lernende Person sehen darf. Es läuft live mit. Teile in Teams nur dieses Fenster oder zieh es auf den Beamer. Du behältst hier Uhr, Hinweise und Bemerkungen."));
         karteV.appendChild(h("p", { class: "klein muted" }, "Das Bärchen zeigt im Gespräch, bei welchem Schritt ihr seid, und hüpft mit euch weiter. Wenn die Bewegung stört, schalte „Bärchen ohne Bewegung“ ein."));
       }
       if (!(hatS && nLk === LEG.N)) {
         karteV.appendChild(h("p", { class: "klein muted" }, "Das Gespräch geht auch ohne vollständigen Vergleich. Dann fehlt in Schritt 3 die Gegenüberstellung."));
         karteV.appendChild(h("div", { class: "btns" },
           h("button", { type: "button", class: "btn leise", onclick: function () { gehe(Math.max(1, G.letzter || 1)); } }, G.beginn ? "Gespräch fortsetzen" : "Trotzdem starten"),
-          beamerKnopf(), baerKnopf()));
+          beamerKnopf(), spiegelKnopf(), baerKnopf()));
       }
       app.appendChild(karteV);
       if (hatS && p.selbst.t) {
@@ -525,7 +528,7 @@
       app.appendChild(h("div", { class: "gs-kopf no-print" },
         h("button", { type: "button", class: "btn schmal leise nur-lk", onclick: function () { G.schritt = 0; sichern(); male(); window.scrollTo(0, 0); } }, "← Vorbereitung"),
         h("span", { class: "gs-name" }, p.name), h("span", { class: "muted nur-lk" }, kl.name),
-        h("span", { class: "luft" }), uhrText, beamerKnopf()));
+        h("span", { class: "luft" }), uhrText, spiegelKnopf(), beamerKnopf()));
 
       /* Das Bärchen steht auf dem Schild des aktuellen Schritts. Bei einem neuen Schritt hüpft es dorthin. */
       var kommtVon = figurBei, zieht = kommtVon !== nr && LEG.baerBewegt();
